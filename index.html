@@ -3,14 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English General Exam Franchesca</title>
+    <title>English Prepositions Exam (IN, ON, AT)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f0fdf4; }
+        
+        /* Custom styles for the triangle reference */
+        .triangle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .triangle-in { background-color: #0f766e; color: white; width: 100%; padding: 1rem; text-align: center; border-radius: 8px 8px 0 0; }
+        .triangle-on { background-color: #ef4444; color: white; width: 70%; padding: 1rem; text-align: center; }
+        .triangle-at { background-color: #7e22ce; color: white; width: 40%; padding: 1rem; text-align: center; border-radius: 0 0 8px 8px; }
     </style>
 </head>
 <body>
@@ -19,154 +30,261 @@
     <script type="text/babel">
         const { useState } = React;
 
-        const mcqQuestions = [
+        const roundsData = [
             {
-                id: 1,
-                question: "Which sentence is grammatically correct?",
-                options: [
-                    "I have seen him yesterday.",
-                    "I saw him yesterday.",
-                    "I have see him yesterday.",
-                    "I am seeing him yesterday."
-                ],
-                correct: 1,
-                explanation: "We use the Past Simple ('saw') for finished actions at a specific time in the past ('yesterday')."
+                level: 1,
+                title: "Round 1: The Basics (Time & Place)",
+                description: "Choose IN, ON, or AT to complete the short sentences.",
+                questions: [
+                    { id: 1, text: "I live ___ France.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for General places like Countries (France)." },
+                    { id: 2, text: "See you ___ Monday.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for specific Days (Monday)." },
+                    { id: 3, text: "The class is ___ 8 a.m.", options: ["in", "on", "at"], correct: 2, explanation: "AT is for very specific Hours (8 a.m.)." },
+                    { id: 4, text: "My birthday is ___ March.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Months (March)." },
+                    { id: 5, text: "The book is ___ the floor.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for Surfaces (The Floor)." },
+                    { id: 6, text: "She is waiting ___ the station.", options: ["in", "on", "at"], correct: 2, explanation: "AT is for Specific Locations (The Station)." },
+                    { id: 7, text: "We play ___ the morning.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Parts of the Day (The Morning)." },
+                    { id: 8, text: "The store is ___ Columbus Street.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for Streets (Columbus Street)." },
+                    { id: 9, text: "He lives ___ Paris.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Cities (Paris)." },
+                    { id: 10, text: "I heard it ___ the radio.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for Communications (The Radio)." }
+                ]
             },
             {
-                id: 2,
-                question: "If I _______ more money, I would buy a new car.",
-                options: ["have", "had", "would have", "will have"],
-                correct: 1,
-                explanation: "This is a second conditional sentence (hypothetical). We use 'if + past simple' and 'would + verb'."
-            },
-            {
-                id: 3,
-                question: "Choose the synonym for 'AMAZED':",
-                options: ["Bored", "Angry", "Astonished", "Tired"],
-                correct: 2,
-                explanation: "'Astonished' and 'amazed' both describe a feeling of great surprise."
-            },
-            {
-                id: 4,
-                question: "She is really good _______ playing the piano.",
-                options: ["in", "at", "on", "with"],
-                correct: 1,
-                explanation: "The correct preposition after the adjective 'good' (when referring to a skill) is 'at'."
+                level: 2,
+                title: "Round 2: Getting More Specific",
+                description: "A little bit harder! Remember the triangle rules.",
+                questions: [
+                    { id: 11, text: "He was born ___ 1990.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Years (1990)." },
+                    { id: 12, text: "The party is ___ April 3rd.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for specific Dates (April 3rd)." },
+                    { id: 13, text: "Send it to ___ 456 State Street.", options: ["in", "on", "at"], correct: 2, explanation: "AT is for exact Addresses (456 State Street)." },
+                    { id: 14, text: "We go to the beach ___ spring.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Seasons (Spring)." },
+                    { id: 15, text: "Let's relax ___ the weekend.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for 'The Weekend' (US Time)." },
+                    { id: 16, text: "They watch movies ___ midnight.", options: ["in", "on", "at"], correct: 2, explanation: "AT is for specific Parts of the Day like Midnight." },
+                    { id: 17, text: "The dog is ___ the car.", options: ["in", "on", "at"], correct: 0, explanation: "IN is for Enclosed Spaces (A Car)." },
+                    { id: 18, text: "We are traveling ___ a bus.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for Means of Transport (A Bus)." },
+                    { id: 19, text: "I will visit ___ Easter Day.", options: ["in", "on", "at"], correct: 1, explanation: "ON is for Holidays with the word 'Day' (Easter Day)." },
+                    { id: 20, text: "See you ___ Easter.", options: ["in", "on", "at"], correct: 2, explanation: "AT is for Holidays without the word 'Day' (Easter)." }
+                ]
             }
         ];
 
         const App = () => {
-            const [mcqAnswers, setMcqAnswers] = useState({});
+            const [currentRoundIndex, setCurrentRoundIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [isSubmitted, setIsSubmitted] = useState(false);
+            const [showCheatSheet, setShowCheatSheet] = useState(true);
             const [writingAnswers, setWritingAnswers] = useState({ q1: "", q2: "" });
-            const [submitted, setSubmitted] = useState(false);
 
-            const handleMcqChange = (qId, optionIdx) => {
-                if (submitted) return;
-                setMcqAnswers({ ...mcqAnswers, [qId]: optionIdx });
+            const isWritingRound = currentRoundIndex === roundsData.length;
+            const currentRound = roundsData[currentRoundIndex];
+
+            const handleOptionSelect = (qId, optionIdx) => {
+                if (isSubmitted) return;
+                setAnswers({ ...answers, [qId]: optionIdx });
             };
 
             const calculateScore = () => {
                 let score = 0;
-                mcqQuestions.forEach(q => {
-                    if (mcqAnswers[q.id] === q.correct) score++;
+                currentRound.questions.forEach(q => {
+                    if (answers[q.id] === q.correct) score++;
                 });
                 return score;
             };
 
-            return (
-                <div className="max-w-3xl mx-auto p-6">
-                    <header className="text-center mb-10">
-                        <h1 className="text-4xl font-bold text-blue-800">General English Assessment</h1>
-                        <p className="text-gray-600 mt-2">Test your grammar, vocabulary, and writing skills.</p>
-                    </header>
+            const handleNextRound = () => {
+                setAnswers({});
+                setIsSubmitted(false);
+                setCurrentRoundIndex(currentRoundIndex + 1);
+                window.scrollTo(0, 0);
+            };
 
-                    {/* Section 1: MCQ */}
-                    <section className="bg-white rounded-xl shadow-md p-8 mb-8">
-                        <h2 className="text-2xl font-semibold mb-6 border-b pb-2 text-gray-700">Part 1: Grammar & Vocabulary</h2>
-                        {mcqQuestions.map((q) => (
-                            <div key={q.id} className="mb-8">
-                                <p className="font-medium text-lg mb-4">{q.id}. {q.question}</p>
-                                <div className="space-y-3">
-                                    {q.options.map((opt, idx) => {
-                                        let bgColor = "hover:bg-gray-100 border-gray-200";
-                                        if (submitted) {
-                                            if (idx === q.correct) bgColor = "bg-green-100 border-green-500 ring-2 ring-green-200";
-                                            else if (mcqAnswers[q.id] === idx) bgColor = "bg-red-100 border-red-500";
-                                        } else if (mcqAnswers[q.id] === idx) {
-                                            bgColor = "bg-blue-50 border-blue-500 ring-2 ring-blue-200";
+            const handleRestart = () => {
+                setAnswers({});
+                setWritingAnswers({ q1: "", q2: "" });
+                setIsSubmitted(false);
+                setCurrentRoundIndex(0);
+                window.scrollTo(0, 0);
+            };
+
+            const renderCheatSheet = () => (
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-green-100 mb-8">
+                    <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-gray-800">📌 The Preposition Triangle</h3>
+                        <button onClick={() => setShowCheatSheet(!showCheatSheet)} className="text-sm text-blue-600 underline">
+                            {showCheatSheet ? "Hide" : "Show"}
+                        </button>
+                    </div>
+                    {showCheatSheet && (
+                        <div className="triangle-container font-medium text-sm sm:text-base">
+                            <div className="triangle-in shadow-md">
+                                <span className="text-2xl font-bold block mb-1">IN (General / Bigger)</span>
+                                <span>Countries, Cities, Months, Years, Seasons, Enclosed Spaces (Car)</span>
+                            </div>
+                            <div className="triangle-on shadow-md">
+                                <span className="text-2xl font-bold block mb-1">ON (More Specific)</span>
+                                <span>Days, Dates, Streets, Surfaces (Floor), Transport (Bus)</span>
+                            </div>
+                            <div className="triangle-at shadow-md">
+                                <span className="text-2xl font-bold block mb-1">AT (Very Specific)</span>
+                                <span>Hours, Addresses, Exact Locations (Station)</span>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+
+            const renderWritingRound = () => (
+                <div className="bg-white rounded-2xl shadow-md p-8 mb-8 border-t-4 border-purple-500">
+                    <h2 className="text-3xl font-bold mb-2 text-gray-800">Round 3: Writing Practice</h2>
+                    <p className="text-gray-600 mb-8">Let's practice writing short sentences. Use IN, ON, or AT.</p>
+                    
+                    <div className="mb-8 bg-purple-50 p-6 rounded-xl">
+                        <p className="font-bold text-lg mb-2 text-purple-900">1. Where do you live?</p>
+                        <p className="text-sm text-purple-700 mb-4">Hint: Use <strong>IN</strong> for your country or city.</p>
+                        <textarea 
+                            value={writingAnswers.q1}
+                            onChange={(e) => setWritingAnswers({...writingAnswers, q1: e.target.value})}
+                            placeholder="Example: I live in Dominican Republic. I live in Santo Domingo."
+                            className="w-full h-24 p-4 border border-purple-200 rounded-lg focus:ring-4 focus:ring-purple-300 outline-none text-lg"
+                        ></textarea>
+                    </div>
+
+                    <div className="mb-8 bg-blue-50 p-6 rounded-xl">
+                        <p className="font-bold text-lg mb-2 text-blue-900">2. When is your birthday?</p>
+                        <p className="text-sm text-blue-700 mb-4">Hint: Use <strong>IN</strong> for the month, or <strong>ON</strong> for the exact date.</p>
+                        <textarea 
+                            value={writingAnswers.q2}
+                            onChange={(e) => setWritingAnswers({...writingAnswers, q2: e.target.value})}
+                            placeholder="Example: My birthday is in October. / My birthday is on October 15th."
+                            className="w-full h-24 p-4 border border-blue-200 rounded-lg focus:ring-4 focus:ring-blue-300 outline-none text-lg"
+                        ></textarea>
+                    </div>
+
+                    <div className="flex justify-center">
+                        <button 
+                            onClick={() => {
+                                alert("Great job! Ask your teacher to review your sentences.");
+                                handleRestart();
+                            }}
+                            className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-12 rounded-full shadow-lg text-xl"
+                        >
+                            Finish Exam 🌟
+                        </button>
+                    </div>
+                </div>
+            );
+
+            const renderQuizRound = () => (
+                <div className="bg-white rounded-2xl shadow-md p-6 sm:p-8 mb-8">
+                    <div className="mb-8 text-center">
+                        <span className="bg-green-100 text-green-800 text-sm font-bold px-4 py-1 rounded-full uppercase tracking-wide">
+                            Level {currentRound.level} of 3
+                        </span>
+                        <h2 className="text-3xl font-bold mt-4 text-gray-800">{currentRound.title}</h2>
+                        <p className="text-gray-600 mt-2">{currentRound.description}</p>
+                    </div>
+
+                    {currentRound.questions.map((q, index) => (
+                        <div key={q.id} className="mb-8 p-4 sm:p-6 bg-gray-50 rounded-xl border border-gray-100">
+                            <p className="font-bold text-xl sm:text-2xl mb-4 text-gray-800">
+                                <span className="text-green-600 mr-2">{index + 1}.</span> 
+                                {q.text}
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                {q.options.map((opt, idx) => {
+                                    let btnStyle = "bg-white border-2 border-gray-200 hover:border-green-400 hover:bg-green-50 text-gray-700";
+                                    
+                                    if (isSubmitted) {
+                                        if (idx === q.correct) {
+                                            btnStyle = "bg-green-500 border-green-600 text-white shadow-md transform scale-[1.02]";
+                                        } else if (answers[q.id] === idx) {
+                                            btnStyle = "bg-red-500 border-red-600 text-white opacity-70";
+                                        } else {
+                                            btnStyle = "bg-white border-2 border-gray-200 opacity-50";
                                         }
+                                    } else if (answers[q.id] === idx) {
+                                        btnStyle = "bg-green-100 border-green-500 text-green-900 ring-4 ring-green-50 shadow-sm transform scale-[1.02]";
+                                    }
 
-                                        return (
-                                            <button
-                                                key={idx}
-                                                onClick={() => handleMcqChange(q.id, idx)}
-                                                className={`w-full text-left p-4 border rounded-lg transition-all ${bgColor} flex items-center`}
-                                            >
-                                                <span className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center mr-3 font-bold text-sm">
-                                                    {String.fromCharCode(65 + idx)}
-                                                </span>
-                                                {opt}
-                                            </button>
-                                        );
-                                    })}
+                                    return (
+                                        <button
+                                            key={idx}
+                                            onClick={() => handleOptionSelect(q.id, idx)}
+                                            className={`flex-1 p-4 rounded-xl font-bold text-lg uppercase transition-all duration-200 ${btnStyle}`}
+                                        >
+                                            {opt}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                            
+                            {/* Showing the explanation matching the image rules */}
+                            {isSubmitted && (
+                                <div className={`mt-4 p-4 rounded-lg flex items-start gap-3 ${answers[q.id] === q.correct ? 'bg-green-50' : 'bg-red-50'}`}>
+                                    <span className="text-2xl">{answers[q.id] === q.correct ? '✅' : '❌'}</span>
+                                    <div>
+                                        <p className={`font-bold ${answers[q.id] === q.correct ? 'text-green-800' : 'text-red-800'}`}>
+                                            {answers[q.id] === q.correct ? 'Correct!' : 'Oops!'}
+                                        </p>
+                                        <p className="text-gray-700 mt-1">{q.explanation}</p>
+                                    </div>
                                 </div>
-                                {submitted && (
-                                    <div className="mt-3 p-3 bg-blue-50 text-blue-800 rounded text-sm italic">
-                                        <strong>Explanation:</strong> {q.explanation}
+                            )}
+                        </div>
+                    ))}
+
+                    <div className="flex justify-center mt-10">
+                        {!isSubmitted ? (
+                            <button 
+                                onClick={() => {
+                                    if (Object.keys(answers).length < currentRound.questions.length) {
+                                        alert("Please answer all questions before checking!");
+                                        return;
+                                    }
+                                    setIsSubmitted(true);
+                                }}
+                                className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-full shadow-lg text-xl transform transition hover:scale-105"
+                            >
+                                Check Answers
+                            </button>
+                        ) : (
+                            <div className="text-center w-full bg-green-50 p-6 rounded-2xl border border-green-200">
+                                <h3 className="text-2xl font-bold text-gray-800 mb-2">Round Score</h3>
+                                <p className="text-5xl font-black text-green-600 mb-6">{calculateScore()} / {currentRound.questions.length}</p>
+                                
+                                {calculateScore() >= 7 ? (
+                                    <button 
+                                        onClick={handleNextRound}
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-full shadow-md text-lg w-full sm:w-auto"
+                                    >
+                                        Go to Next Round ➡️
+                                    </button>
+                                ) : (
+                                    <div className="space-y-4">
+                                        <p className="text-red-600 font-semibold">Review the Triangle rules and try again to pass!</p>
+                                        <button 
+                                            onClick={() => { setIsSubmitted(false); setAnswers({}); }}
+                                            className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-10 rounded-full shadow-md text-lg w-full sm:w-auto"
+                                        >
+                                            Try Round Again 🔄
+                                        </button>
                                     </div>
                                 )}
                             </div>
-                        ))}
-                    </section>
-
-                    {/* Section 2: Writing */}
-                    <section className="bg-white rounded-xl shadow-md p-8 mb-8">
-                        <h2 className="text-2xl font-semibold mb-6 border-b pb-2 text-gray-700">Part 2: Writing Practice</h2>
-                        
-                        <div className="mb-8">
-                            <p className="font-medium text-lg mb-2">1. Describe your favorite place in the world and explain why you like it. (Min. 30 words)</p>
-                            <textarea 
-                                value={writingAnswers.q1}
-                                onChange={(e) => setWritingAnswers({...writingAnswers, q1: e.target.value})}
-                                placeholder="Start writing here..."
-                                className="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-                            ></textarea>
-                            <p className="text-xs text-gray-400 mt-1">Word count: {writingAnswers.q1.trim().split(/\s+/).filter(x => x).length}</p>
-                        </div>
-
-                        <div className="mb-6">
-                            <p className="font-medium text-lg mb-2">2. Write a short email to a friend inviting them to a party next Saturday.</p>
-                            <textarea 
-                                value={writingAnswers.q2}
-                                onChange={(e) => setWritingAnswers({...writingAnswers, q2: e.target.value})}
-                                placeholder="Subject: Party invitation!..."
-                                className="w-full h-40 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-                            ></textarea>
-                        </div>
-                    </section>
-
-                    <div className="flex justify-center pb-20">
-                        {!submitted ? (
-                            <button 
-                                onClick={() => setSubmitted(true)}
-                                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transform transition hover:scale-105"
-                            >
-                                Finish & Review Results
-                            </button>
-                        ) : (
-                            <div className="text-center p-6 bg-white rounded-xl shadow-inner border-2 border-dashed border-blue-200 w-full">
-                                <h3 className="text-3xl font-bold text-gray-800 mb-2">Exam Results</h3>
-                                <p className="text-5xl font-extrabold text-blue-600 mb-4">{calculateScore()} / {mcqQuestions.length}</p>
-                                <p className="text-gray-600 mb-6">Great job on the multiple choice section! Review your writing and compare it with the grammar rules you know.</p>
-                                <button 
-                                    onClick={() => {setSubmitted(false); setMcqAnswers({}); setWritingAnswers({q1:"", q2:""});}}
-                                    className="text-blue-600 hover:underline font-semibold"
-                                >
-                                    Try again
-                                </button>
-                            </div>
                         )}
                     </div>
+                </div>
+            );
+
+            return (
+                <div className="max-w-4xl mx-auto p-4 sm:p-6 pb-20">
+                    <header className="text-center mb-8 mt-6">
+                        <h1 className="text-4xl sm:text-5xl font-extrabold text-green-900 tracking-tight">Prepositions <span className="text-blue-600">Master</span></h1>
+                        <p className="text-lg text-gray-600 mt-3">Learn IN, ON, and AT step by step.</p>
+                    </header>
+
+                    {renderCheatSheet()}
+                    
+                    {isWritingRound ? renderWritingRound() : renderQuizRound()}
                 </div>
             );
         };
