@@ -9,49 +9,69 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
-        .orange-highlight {
-            color: #f97316;
-            font-weight: 800;
+            background-color: #f8fafc;
         }
         .correct-bg {
             background-color: #dcfce7 !important;
             border-color: #22c55e !important;
+            color: #15803d !important;
         }
         .incorrect-bg {
             background-color: #fee2e2 !important;
             border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+        .quiz-input {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-input:focus {
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
         }
     </style>
 </head>
-<body class="p-3 sm:p-6 md:p-10 text-slate-800">
+<body class="p-3 sm:p-6 md:p-10 text-slate-800 min-h-screen">
 
     <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-4 sm:p-8">
         
+        <!-- Sticky Navigation & Progress Header -->
+        <div class="sticky top-2 z-50 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="bg-orange-100 text-orange-700 font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider">Examen Interactivo</span>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Prepositions Examination</h1>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Progreso</div>
+                    <div id="progressText" class="text-sm font-black text-orange-600">0 / 58 completados</div>
+                </div>
+                <div class="w-32 bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+                    <div id="progressBar" class="bg-orange-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Introduction & Section Links -->
         <header class="text-center mb-8 pb-6 border-b border-slate-200">
-            <span class="bg-orange-100 text-orange-700 font-extrabold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider">Examen Interactivo Basado en tus Materiales</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 tracking-tight">Prepositions Examination</h1>
-            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
-                Escribe en cada casilla la preposición que falta (las palabras resaltadas en naranja de tus guías). ¡Al finalizar pulsa el botón para calificar tu examen!
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+                Completa cada casilla con la preposición correspondiente según tus guías de estudio. Pulsa <strong class="text-orange-600">Calificar Examen</strong> para obtener tu nota y retroalimentación inmediata.
             </p>
             
-            <!-- Navigation Tabs -->
             <div class="flex flex-wrap justify-center gap-2 mt-6">
-                <a href="#part1" class="px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-xl border border-amber-200 text-xs sm:text-sm transition">1. Posición (Baloncesto)</a>
-                <a href="#part2" class="px-4 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold rounded-xl border border-sky-200 text-xs sm:text-sm transition">2. Movimiento (Fútbol)</a>
-                <a href="#part3" class="px-4 py-2 bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold rounded-xl border border-teal-200 text-xs sm:text-sm transition">3. La Pirámide (IN, ON, AT)</a>
+                <a href="#part1" class="px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-xl border border-amber-200 text-xs sm:text-sm transition">1. Posición 🏀</a>
+                <a href="#part2" class="px-4 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold rounded-xl border border-sky-200 text-xs sm:text-sm transition">2. Movimiento ⚽</a>
+                <a href="#part3" class="px-4 py-2 bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold rounded-xl border border-teal-200 text-xs sm:text-sm transition">3. Triángulo IN/ON/AT 📐</a>
             </div>
         </header>
 
         <form id="examForm" onsubmit="event.preventDefault(); gradeExam();">
 
-            <section id="part1" class="mb-14">
+            <section id="part1" class="mb-14 scroll-mt-20">
                 <div class="flex items-center gap-3 mb-6 bg-amber-50 p-4 rounded-2xl border border-amber-200">
-                    <span class="text-2xl">🏀</span>
+                    <span class="text-3xl">🏀</span>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-black text-amber-900">Parte 1: Prepositions of Place</h2>
-                        <p class="text-xs sm:text-sm text-amber-700">Escribe la preposición que indica la ubicación de la pelota de baloncesto respecto a la caja.</p>
+                        <p class="text-xs sm:text-sm text-amber-700">Escribe la preposición que indica la ubicación exacta de la pelota respecto a la caja.</p>
                     </div>
                 </div>
 
@@ -59,571 +79,672 @@
                     
                     <!-- 1. Above -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative">
-                            <svg class="w-10 h-10 text-orange-500 mb-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative p-2">
+                            <svg class="w-8 h-8 text-orange-500 mb-4 animate-bounce" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
+                            <div class="w-12 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg flex items-center justify-center font-bold text-white text-xs">BOX</div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Above" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Above" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 2. Below -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative">
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg mb-4"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative p-2">
+                            <div class="w-12 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg mb-4 flex items-center justify-center font-bold text-white text-xs">BOX</div>
                             <svg class="w-8 h-8 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Below" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Below" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 3. On -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative">
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative p-2">
                             <svg class="w-8 h-8 text-orange-500 -mb-1 z-10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                            <div class="w-12 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg flex items-center justify-center font-bold text-white text-xs">BOX</div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="On" class="quiz-input w-20 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="On" class="quiz-input w-20 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 4. Under -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative">
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg z-10"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-col items-center justify-center relative p-2">
+                            <div class="w-12 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg z-10 flex items-center justify-center font-bold text-white text-xs">BOX</div>
                             <svg class="w-8 h-8 text-orange-500 -mt-1" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Under" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Under" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 5. In front of -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative">
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
-                            <svg class="w-8 h-8 text-orange-500 -ml-4 mt-4 z-20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative p-2">
+                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg flex items-center justify-center font-bold text-white text-xs">BOX</div>
+                            <svg class="w-8 h-8 text-orange-500 -ml-4 mt-4 z-20 shadow-md rounded-full" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="In front of" class="quiz-input w-28 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="In front of" class="quiz-input w-28 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 6. Behind -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative">
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative p-2">
                             <svg class="w-8 h-8 text-orange-500 opacity-60 -mr-4 -mt-2" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg z-10"></div>
+                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg z-10 flex items-center justify-center font-bold text-white text-xs">BOX</div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Behind" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Behind" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 7. Next to -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-1">
-                            <div class="w-12 h-12 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-2 p-2">
+                            <div class="w-10 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg flex items-center justify-center font-bold text-white text-[10px]">BOX</div>
                             <svg class="w-8 h-8 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Next to" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Next to" data-alt="beside" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 8. In -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative">
-                            <div class="w-12 h-12 bg-emerald-500/40 border-2 border-emerald-700 rounded-lg flex items-center justify-center">
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center relative p-2">
+                            <div class="w-12 h-12 bg-emerald-500/30 border-2 border-emerald-700 rounded-lg flex items-center justify-center border-dashed">
                                 <svg class="w-7 h-7 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                             </div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="In" class="quiz-input w-20 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="In" class="quiz-input w-20 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 9. Between -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-1">
-                            <div class="w-9 h-9 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-1 p-2">
+                            <div class="w-8 h-8 bg-emerald-500 border-2 border-emerald-700 rounded"></div>
                             <svg class="w-7 h-7 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
-                            <div class="w-9 h-9 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                            <div class="w-8 h-8 bg-emerald-500 border-2 border-emerald-700 rounded"></div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Between" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Between" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the boxes</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 10. Among -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-wrap items-center justify-center p-2 gap-0.5">
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded"></div>
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded"></div>
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded"></div>
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex flex-wrap items-center justify-center p-2 gap-1">
+                            <div class="w-5 h-5 bg-emerald-500 border border-emerald-700 rounded"></div>
+                            <div class="w-5 h-5 bg-emerald-500 border border-emerald-700 rounded"></div>
                             <svg class="w-6 h-6 text-orange-500 z-10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded"></div>
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded"></div>
+                            <div class="w-5 h-5 bg-emerald-500 border border-emerald-700 rounded"></div>
+                            <div class="w-5 h-5 bg-emerald-500 border border-emerald-700 rounded"></div>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Among" class="quiz-input w-24 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Among" class="quiz-input w-24 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the boxes</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 11. Near -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
-                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-3">
+                        <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-center gap-2 p-2">
                             <div class="w-10 h-10 bg-emerald-500 border-2 border-emerald-700 rounded-lg"></div>
+                            <div class="w-4 border-b-2 border-dashed border-slate-400"></div>
                             <svg class="w-7 h-7 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20" stroke="#fff" stroke-width="1.5"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Near" class="quiz-input w-20 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Near" class="quiz-input w-20 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                     <!-- 12. Far from -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
                         <div class="h-32 bg-white rounded-xl border border-slate-100 mb-3 flex items-center justify-between p-3">
-                            <div class="w-6 h-6 bg-emerald-500 border border-emerald-700 rounded-sm"></div>
+                            <div class="w-7 h-7 bg-emerald-500 border border-emerald-700 rounded"></div>
+                            <div class="flex-1 border-b-2 border-dashed border-slate-300 mx-2"></div>
                             <svg class="w-6 h-6 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
                         </div>
                         <div>
                             <div class="flex items-center justify-center gap-1 font-bold text-sm">
-                                <input type="text" data-answer="Far from" class="quiz-input w-28 p-1.5 text-center border-2 border-orange-300 rounded-lg font-extrabold text-orange-600 focus:outline-none focus:border-orange-500" placeholder="______">
+                                <input type="text" data-answer="Far from" class="quiz-input w-28 p-1.5 text-center border-2 border-amber-300 rounded-lg font-extrabold text-amber-700 focus:outline-none" placeholder="______">
                                 <span>the box</span>
                             </div>
-                            <p class="feedback-text text-xs mt-1 font-semibold text-slate-500 hidden"></p>
+                            <p class="feedback-text text-xs mt-1 font-semibold hidden"></p>
                         </div>
                     </div>
 
                 </div>
             </section>
 
-            <section id="part2" class="mb-14">
+            <section id="part2" class="mb-14 scroll-mt-20">
                 <div class="flex items-center gap-3 mb-6 bg-sky-50 p-4 rounded-2xl border border-sky-200">
-                    <span class="text-2xl">⚽</span>
+                    <span class="text-3xl">⚽</span>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-black text-sky-900">Parte 2: Prepositions of Movement</h2>
-                        <p class="text-xs sm:text-sm text-sky-700">Escribe la preposición que describe la trayectoria del balón de fútbol.</p>
+                        <p class="text-xs sm:text-sm text-sky-700">Escribe la preposición que describe la trayectoria o movimiento del balón.</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                     
                     <!-- 1. Onto -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ➔ [📦]</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full text-sky-600" viewBox="0 0 100 60" fill="none">
+                                <rect x="50" y="30" width="35" height="25" rx="3" fill="#10b981"/>
+                                <path d="M 15 45 Q 35 15 52 28" stroke="#f97316" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+                                <polygon points="55,28 47,23 48,31" fill="#f97316"/>
+                                <circle cx="15" cy="45" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Onto" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Onto" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 2. Off -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">[📦] ➔ ⚽</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full text-sky-600" viewBox="0 0 100 60" fill="none">
+                                <rect x="15" y="25" width="35" height="25" rx="3" fill="#10b981"/>
+                                <path d="M 35 22 Q 55 20 75 45" stroke="#f97316" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+                                <polygon points="75,45 68,39 72,48" fill="#f97316"/>
+                                <circle cx="35" cy="22" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Off" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Off" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 3. Under -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">[📦]<br>⚽➔</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="30" y="15" width="40" height="20" rx="3" fill="#10b981"/>
+                                <path d="M 10 48 L 90 48" stroke="#f97316" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+                                <polygon points="90,48 82,43 82,53" fill="#f97316"/>
+                                <circle cx="15" cy="48" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Under" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Under" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 4. Over -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ↷<br>[📦]</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="35" y="30" width="30" height="25" rx="3" fill="#10b981"/>
+                                <path d="M 10 45 Q 50 0 90 45" stroke="#f97316" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+                                <polygon points="90,45 82,39 85,48" fill="#f97316"/>
+                                <circle cx="10" cy="45" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Over" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Over" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 5. Around -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">🔄 [📦]</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="38" y="18" width="24" height="24" rx="3" fill="#10b981"/>
+                                <path d="M 20 30 A 25 18 0 1 1 80 30 A 25 18 0 0 1 25 42" stroke="#f97316" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+                                <polygon points="25,42 32,38 30,46" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Around" class="quiz-input w-20 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Around" class="quiz-input w-20 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 6. Away from -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">[📦] ⇥ ⚽</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="15" y="18" width="25" height="25" rx="3" fill="#10b981"/>
+                                <path d="M 45 30 L 85 30" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="85,30 77,25 77,35" fill="#f97316"/>
+                                <circle cx="50" cy="30" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Away from" class="quiz-input w-24 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Away from" class="quiz-input w-24 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 7. Toward -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ↦ [📦]</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="60" y="18" width="25" height="25" rx="3" fill="#10b981"/>
+                                <path d="M 15 30 L 55 30" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="55,30 47,25 47,35" fill="#f97316"/>
+                                <circle cx="15" cy="30" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Toward" class="quiz-input w-20 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Toward" data-alt="towards" class="quiz-input w-20 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 8. Past -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽➔ [📦] ➔</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <rect x="38" y="10" width="24" height="24" rx="3" fill="#10b981"/>
+                                <path d="M 10 45 L 90 45" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="90,45 82,40 82,50" fill="#f97316"/>
+                                <circle cx="20" cy="45" r="5" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Past" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Past" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 9. Through -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ➔ [ ⭕ ] ➔</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <ellipse cx="50" cy="30" rx="12" ry="22" stroke="#10b981" stroke-width="4" fill="none"/>
+                                <path d="M 10 30 L 90 30" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="90,30 82,25 82,35" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Through" class="quiz-input w-20 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the tube</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Through" class="quiz-input w-20 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the tube</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 10. Up -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ↗ 🪜</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <path d="M 15 50 L 35 50 L 35 38 L 55 38 L 55 26 L 75 26 L 75 14" stroke="#94a3b8" stroke-width="3"/>
+                                <path d="M 15 42 L 70 12" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="70,12 61,12 66,20" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Up" class="quiz-input w-14 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the stairs</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Up" class="quiz-input w-14 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the stairs</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 11. Down -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">🪜 ↘ ⚽</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <path d="M 15 14 L 35 14 L 35 26 L 55 26 L 55 38 L 75 38 L 75 50" stroke="#94a3b8" stroke-width="3"/>
+                                <path d="M 20 12 L 75 42" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="75,42 70,34 65,42" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Down" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the stairs</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Down" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the stairs</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 12. Out of -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">[📦] ↗ ⚽</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <path d="M 20 20 L 20 50 L 50 50 L 50 20" stroke="#10b981" stroke-width="3" fill="none"/>
+                                <path d="M 35 35 Q 40 10 75 15" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="75,15 67,11 68,19" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Out of" class="quiz-input w-20 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Out of" class="quiz-input w-20 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 13. Into -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ↘ [📦]</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <path d="M 50 20 L 50 50 L 80 50 L 80 20" stroke="#10b981" stroke-width="3" fill="none"/>
+                                <path d="M 15 15 Q 50 10 62 35" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="62,35 55,29 64,28" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Into" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the box</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Into" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the box</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 14. Along -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">🛣️ ⚽ ➔</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <line x1="10" y1="20" x2="90" y2="20" stroke="#94a3b8" stroke-width="3"/>
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="3"/>
+                                <path d="M 15 35 L 85 35" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="85,35 77,30 77,40" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Along" class="quiz-input w-16 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the road</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Along" class="quiz-input w-16 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the road</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                     <!-- 15. Across -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
-                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative">
-                            <span class="text-xs font-bold text-slate-400">⚽ ⬇ 🛣️</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-between">
+                        <div class="h-24 bg-white rounded-lg mb-2 flex items-center justify-center relative p-2">
+                            <svg class="w-full h-full" viewBox="0 0 100 60" fill="none">
+                                <line x1="10" y1="15" x2="90" y2="15" stroke="#94a3b8" stroke-width="3"/>
+                                <line x1="10" y1="45" x2="90" y2="45" stroke="#94a3b8" stroke-width="3"/>
+                                <path d="M 50 5 L 50 55" stroke="#f97316" stroke-width="3" stroke-dasharray="3 3"/>
+                                <polygon points="50,55 45,47 55,47" fill="#f97316"/>
+                            </svg>
                         </div>
-                        <div class="text-xs font-bold">
-                            <input type="text" data-answer="Across" class="quiz-input w-20 p-1 text-center border-2 border-orange-300 rounded font-extrabold text-orange-600 focus:outline-none" placeholder="______">
-                            <span>the road</span>
+                        <div>
+                            <div class="text-xs font-bold flex items-center justify-center gap-1">
+                                <input type="text" data-answer="Across" class="quiz-input w-20 p-1 text-center border-2 border-sky-300 rounded font-extrabold text-sky-800 focus:outline-none" placeholder="______">
+                                <span>the road</span>
+                            </div>
+                            <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                         </div>
-                        <p class="feedback-text text-[10px] mt-1 font-semibold hidden"></p>
                     </div>
 
                 </div>
             </section>
 
-            <section id="part3" class="mb-14">
+            <section id="part3" class="mb-14 scroll-mt-20">
                 <div class="flex items-center gap-3 mb-6 bg-teal-50 p-4 rounded-2xl border border-teal-200">
-                    <span class="text-2xl">📐</span>
+                    <span class="text-3xl">📐</span>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-black text-teal-900">Parte 3: The Preposition Triangle (IN, ON, AT)</h2>
-                        <p class="text-xs sm:text-sm text-teal-700">Llena la pirámide y completa cada ejemplo de TIME y PLACE según el material.</p>
+                        <p class="text-xs sm:text-sm text-teal-700">Llena el triángulo invertido y completa cada categoría de TIME y PLACE según la regla general-específica.</p>
                     </div>
                 </div>
 
                 <!-- Interactive Inverted Triangle -->
-                <div class="bg-slate-100 p-6 rounded-3xl mb-8 border border-slate-200 text-center">
-                    <p class="font-bold text-slate-700 text-sm mb-4">
-                        For describing TIME and PLACE, the prepositions <span class="text-teal-700 font-extrabold">IN</span>, <span class="text-red-600 font-extrabold">ON</span>, and <span class="text-purple-700 font-extrabold">AT</span> go from GENERAL to SPECIFIC.
+                <div class="bg-slate-100 p-6 sm:p-8 rounded-3xl mb-8 border border-slate-200 text-center">
+                    <p class="font-bold text-slate-700 text-sm sm:text-base mb-6">
+                        For describing <span class="text-teal-700">TIME</span> and <span class="text-teal-700">PLACE</span>, the prepositions go from <strong class="uppercase text-slate-900">General</strong> to <strong class="uppercase text-slate-900">Specific</strong>:
                     </p>
 
                     <div class="max-w-xl mx-auto flex flex-col items-center gap-2">
                         <!-- Top Band: IN -->
-                        <div class="w-full bg-teal-700 text-white p-4 rounded-t-2xl shadow-md">
-                            <div class="text-xs uppercase font-extrabold tracking-widest text-teal-200">General</div>
-                            <div class="my-1 flex items-center justify-center gap-2">
-                                <input type="text" data-answer="IN" class="quiz-input w-20 p-1 text-center text-xl font-black text-teal-900 bg-white rounded uppercase" placeholder="???">
-                                <span class="text-lg font-bold">(Bigger)</span>
+                        <div class="w-full bg-teal-700 text-white p-4 rounded-t-2xl shadow-md border-b-2 border-teal-800">
+                            <div class="text-xs uppercase font-extrabold tracking-widest text-teal-200">General (Bigger)</div>
+                            <div class="my-2 flex items-center justify-center gap-2">
+                                <input type="text" data-answer="IN" class="quiz-input w-24 p-2 text-center text-xl font-black text-teal-900 bg-white rounded-xl uppercase shadow" placeholder="???">
                             </div>
                         </div>
 
                         <!-- Middle Band: ON -->
-                        <div class="w-[80%] bg-red-500 text-white p-3 shadow-md">
-                            <div class="text-xs uppercase font-extrabold tracking-widest text-red-100">More Specific</div>
-                            <div class="my-1 flex items-center justify-center gap-2">
-                                <input type="text" data-answer="ON" class="quiz-input w-20 p-1 text-center text-xl font-black text-red-900 bg-white rounded uppercase" placeholder="???">
-                                <span class="text-base font-bold">(Smaller)</span>
+                        <div class="w-[82%] bg-amber-500 text-white p-3.5 shadow-md border-b-2 border-amber-600">
+                            <div class="text-xs uppercase font-extrabold tracking-widest text-amber-100">More Specific (Smaller)</div>
+                            <div class="my-1.5 flex items-center justify-center gap-2">
+                                <input type="text" data-answer="ON" class="quiz-input w-24 p-1.5 text-center text-xl font-black text-amber-900 bg-white rounded-xl uppercase shadow" placeholder="???">
                             </div>
                         </div>
 
                         <!-- Bottom Band: AT -->
-                        <div class="w-[50%] bg-purple-700 text-white p-3 rounded-b-2xl shadow-md">
-                            <div class="text-[10px] uppercase font-extrabold tracking-widest text-purple-200">Very Specific</div>
+                        <div class="w-[55%] bg-purple-700 text-white p-3 rounded-b-2xl shadow-md">
+                            <div class="text-[10px] uppercase font-extrabold tracking-widest text-purple-200">Very Specific (Smallest)</div>
                             <div class="my-1 flex items-center justify-center gap-2">
-                                <input type="text" data-answer="AT" class="quiz-input w-16 p-1 text-center text-lg font-black text-purple-900 bg-white rounded uppercase" placeholder="???">
-                                <span class="text-xs font-bold">(Smallest)</span>
+                                <input type="text" data-answer="AT" class="quiz-input w-20 p-1 text-center text-lg font-black text-purple-900 bg-white rounded-lg uppercase shadow" placeholder="???">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Two-Column Time & Place Practice from Image 3 -->
+                <!-- Two-Column Time & Place Tables -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     
                     <!-- TIME Column -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                        <h3 class="text-2xl font-black text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">
-                            <span>🕒</span> TIME
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <h3 class="text-xl font-black text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">
+                            <span>🕒</span> TIME Practice
                         </h3>
                         
-                        <div class="space-y-2 text-sm font-semibold text-slate-700">
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                        <div class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Centuries (The 1900's)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Decades (The 90's)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Years (1990, 2000)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Months (March, June)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Weeks (5 Weeks)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Seasons (Spring)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Seasons (Spring, Summer)</span>
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Periods of Time (The Future)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Holidays (The Easter Holiday)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Parts of the Day (The Morning)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Time (The Weekend)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" data-alt="at" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Days (Monday)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Days (Monday, Friday)</span>
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Dates (April 3rd)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Specific Days (My Birthday)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Day + Part of Day (Sunday Morning)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Holidays with "Day" (Easter Day)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Hours (8 a.m/p.m)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Hours (8 a.m. / 5 p.m.)</span>
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Parts of the Day (Midnight)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Parts of the Day (Midnight, Noon)</span>
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Time (The Moment)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Holidays without "Day" (Easter)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
                         </div>
                     </div>
 
                     <!-- PLACE Column -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                        <h3 class="text-2xl font-black text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">
-                            <span>📍</span> PLACE
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <h3 class="text-xl font-black text-slate-800 mb-4 border-b pb-2 flex items-center gap-2">
+                            <span>📍</span> PLACE Practice
                         </h3>
                         
-                        <div class="space-y-2 text-sm font-semibold text-slate-700">
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Countries (France)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                        <div class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Countries (France, Japan)</span>
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Cities (Paris)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Cities (Paris, London)</span>
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Neighborhood (Manhattan)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Neighborhoods (Manhattan)</span>
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Enclosed Space (A Car)</span>
-                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded font-bold uppercase text-teal-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Enclosed Space (A Car, A Room)</span>
+                                <input type="text" data-answer="in" class="quiz-input w-16 p-1 text-center border-2 border-teal-400 rounded-lg font-bold uppercase text-teal-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Streets (Columbus Street)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Avenues (Seventh Avenue)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Surfaces (The Floor)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Surfaces (The Floor, The Table)</span>
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Means of Transport (A Bus)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Means of Transport (A Bus, A Train)</span>
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
-                                <span>Communications (The Radio)</span>
-                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-red-400 rounded font-bold uppercase text-red-800" placeholder="in/on/at">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Communications (The Radio, TV)</span>
+                                <input type="text" data-answer="on" class="quiz-input w-16 p-1 text-center border-2 border-amber-400 rounded-lg font-bold uppercase text-amber-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Addresses (456 State Street)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
-                            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
                                 <span>Specific Locations (The Station)</span>
-                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded font-bold uppercase text-purple-800" placeholder="in/on/at">
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
+                            </div>
+                            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span>Top/Bottom Points (The Top of the Page)</span>
+                                <input type="text" data-answer="at" class="quiz-input w-16 p-1 text-center border-2 border-purple-400 rounded-lg font-bold uppercase text-purple-900" placeholder="in/on/at">
                             </div>
                         </div>
                     </div>
@@ -631,56 +752,86 @@
                 </div>
             </section>
 
-            <div class="text-center pt-6 border-t border-slate-200">
-                <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white font-black py-5 px-14 rounded-2xl text-xl shadow-lg transition transform hover:scale-105">
+            <!-- Action Buttons -->
+            <div class="text-center pt-6 border-t border-slate-200 flex flex-wrap justify-center gap-4">
+                <button type="submit" class="bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-black py-4 px-10 rounded-2xl text-lg shadow-lg transition transform hover:-translate-y-0.5">
                     Calificar Examen 📝
+                </button>
+                <button type="button" onclick="resetExam()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 px-8 rounded-2xl text-lg transition">
+                    Reiniciar 🔄
                 </button>
             </div>
 
         </form>
 
-        <!-- Final Score Display Modal/Box -->
-        <div id="resultsBox" class="mt-8 p-6 bg-slate-900 text-white rounded-3xl text-center hidden">
-            <h3 class="text-2xl font-black mb-2">Resultado Final del Examen</h3>
-            <p id="scoreText" class="text-4xl font-extrabold text-orange-400 mb-4"></p>
-            <p id="feedbackMessage" class="text-slate-300 text-sm max-w-lg mx-auto"></p>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-6 px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm rounded-xl border border-slate-700">
-                Revisar Respuestas ⬆️
-            </button>
+        <!-- Final Score Display Modal / Panel -->
+        <div id="resultsBox" class="mt-10 p-6 sm:p-8 bg-slate-900 text-white rounded-3xl text-center hidden shadow-2xl border border-slate-800">
+            <span id="scoreBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest bg-orange-500/20 text-orange-400 mb-3 border border-orange-500/30">
+                Resultado Oficial
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black mb-2">Puntuación Final</h3>
+            <p id="scoreText" class="text-4xl sm:text-6xl font-black text-orange-400 mb-4 tracking-tight">0 / 0 (0%)</p>
+            <p id="feedbackMessage" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed"></p>
+            
+            <div class="flex justify-center gap-3">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm rounded-xl border border-slate-700 transition">
+                    Revisar Respuestas ⬆️
+                </button>
+            </div>
         </div>
 
     </div>
 
     <script>
+        // Track overall progress and input answers
+        const inputs = document.querySelectorAll('.quiz-input');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            let filledCount = 0;
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') filledCount++;
+            });
+            const total = inputs.length;
+            const percentage = Math.round((filledCount / total) * 100);
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = `${filledCount} / ${total} completados`;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+        });
+
         function gradeExam() {
-            const inputs = document.querySelectorAll('.quiz-input');
             let correctCount = 0;
             let totalCount = inputs.length;
 
             inputs.forEach(input => {
-                const expected = input.getAttribute('data-answer').trim().toLowerCase();
+                const expectedPrimary = input.getAttribute('data-answer').trim().toLowerCase();
+                const expectedAlt = input.getAttribute('data-alt') ? input.getAttribute('data-alt').trim().toLowerCase() : null;
                 const actual = input.value.trim().toLowerCase();
-                const container = input.parentElement;
                 
-                // Find nearest feedback paragraph if available
-                let feedback = container.parentElement ? container.parentElement.querySelector('.feedback-text') : null;
+                // Find feedback message container
+                let card = input.closest('div');
+                let feedback = card ? card.querySelector('.feedback-text') : null;
 
-                if (actual === expected) {
+                const isCorrect = (actual === expectedPrimary) || (expectedAlt && actual === expectedAlt);
+
+                if (isCorrect) {
                     correctCount++;
                     input.classList.remove('incorrect-bg');
                     input.classList.add('correct-bg');
                     if (feedback) {
                         feedback.textContent = "✅ Correcto";
-                        feedback.classList.remove('hidden', 'text-red-500');
-                        feedback.classList.add('text-emerald-600');
+                        feedback.className = "feedback-text text-xs mt-1 font-semibold text-emerald-600 block";
                     }
                 } else {
                     input.classList.remove('correct-bg');
                     input.classList.add('incorrect-bg');
                     if (feedback) {
                         feedback.textContent = `❌ Era: "${input.getAttribute('data-answer')}"`;
-                        feedback.classList.remove('hidden', 'text-emerald-600');
-                        feedback.classList.add('text-red-500');
+                        feedback.className = "feedback-text text-xs mt-1 font-semibold text-red-500 block";
                     }
                 }
             });
@@ -690,20 +841,38 @@
             const feedbackMessage = document.getElementById('feedbackMessage');
 
             const percentage = Math.round((correctCount / totalCount) * 100);
-
             scoreText.textContent = `${correctCount} / ${totalCount} (${percentage}%)`;
-            
+
             if (percentage >= 90) {
-                feedbackMessage.textContent = "¡Excelente trabajo! Dominas perfectamente las preposiciones de tus guías de estudio.";
+                feedbackMessage.textContent = "¡Excelente trabajo! Dominas con precisión las preposiciones de lugar, movimiento y las reglas del triángulo (IN, ON, AT).";
             } else if (percentage >= 70) {
-                feedbackMessage.textContent = "¡Buen esfuerzo! Revisa las casillas marcadas en rojo para repasar los detalles.";
+                feedbackMessage.textContent = "¡Muy buen esfuerzo! Has acertado la gran mayoría. Revisa las casillas en rojo para corregir pequeños detalles.";
             } else {
-                feedbackMessage.textContent = "Sigue practicando con la pirámide y las posiciones para reforzar tus respuestas.";
+                feedbackMessage.textContent = "Buen intento. Te recomendamos repasar las diferencias entre el triángulo (general vs. específico) y volver a intentarlo.";
             }
 
             resultsBox.classList.remove('hidden');
             resultsBox.scrollIntoView({ behavior: 'smooth' });
         }
+
+        function resetExam() {
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('correct-bg', 'incorrect-bg');
+                let card = input.closest('div');
+                let feedback = card ? card.querySelector('.feedback-text') : null;
+                if (feedback) {
+                    feedback.textContent = '';
+                    feedback.classList.add('hidden');
+                }
+            });
+            document.getElementById('resultsBox').classList.add('hidden');
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize progress bar on load
+        updateProgress();
     </script>
 </body>
 </html>
